@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef7fc;
+  --color-brand-100: #d9edf7;
+  --color-brand-200: #b3dbf0;
+  --color-brand-300: #7ec3e4;
+  --color-brand-400: #45a3d1;
+  --color-brand-500: #1a84b8;
+  --color-brand-600: #0d6ea8;
+  --color-brand-700: #0a5686;
+  --color-brand-800: #08466d;
+  --color-brand-900: #073a5a;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased overflow-x-hidden;
+}
+
+/* Custom checkbox-as-switch used on the survey form's toggle rows */
+.switch {
+  @apply relative inline-block w-12 h-7 shrink-0;
+}
+.switch input {
+  @apply opacity-0 w-0 h-0;
+}
+.switch .track {
+  @apply absolute inset-0 bg-slate-300 rounded-full cursor-pointer transition-colors;
+}
+.switch .track::before {
+  content: '';
+  @apply absolute h-[22px] w-[22px] left-0.5 top-0.5 bg-white rounded-full shadow transition-transform;
+}
+.switch input:checked + .track {
+  @apply bg-brand-600;
+}
+.switch input:checked + .track::before {
+  transform: translateX(20px);
+}
+
+/* Custom range slider used for the Agriculture damage-percent inputs — the
+   coloured fill is set inline per-value (background-image gradient) since a
+   plain <input type=range> has no built-in progress indicator. */
+.range-slider {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 outline-none;
+  background-repeat: no-repeat;
+}
+.range-slider::-webkit-slider-thumb {
+  @apply h-5 w-5 appearance-none rounded-full border-2 border-white bg-brand-600 shadow-md transition-transform;
+}
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+.range-slider::-moz-range-thumb {
+  @apply h-5 w-5 rounded-full border-2 border-white bg-brand-600 shadow-md;
+}
+.range-slider::-moz-range-track {
+  @apply h-2 rounded-full bg-transparent;
+}
+.range-slider:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+.range-slider:disabled::-webkit-slider-thumb {
+  @apply bg-slate-400;
+}
+.range-slider:disabled::-moz-range-thumb {
+  @apply bg-slate-400;
+}
